@@ -56,13 +56,35 @@ calculadoras de consumo por aí não faz de forma integrada.
 
 ## 🗂️ Os repositórios
 
-Este é o repositório de apresentação. O projeto é dividido em dois
+Este é o repositório de apresentação. O projeto é dividido em três
 repositórios técnicos, desacoplados como um sistema real:
 
 | Repositório | O que é | Stack |
 |---|---|---|
 | [`energia-raiox-backend`](https://github.com/VictorChantre08/energia-raiox-backend) | API REST com a lógica de cálculo, catálogo de aparelhos, integração com ViaCEP e bandeiras da ANEEL | Node.js + Express |
 | [`energia-raiox-frontend`](https://github.com/VictorChantre08/energia-raiox-frontend) | Interface web que consome a API | Next.js + TypeScript + Tailwind |
+| [`energia-raiox-dados`](https://github.com/VictorChantre08/energia-raiox-dados) | Análise de dados: simula 12 meses de uso com o mesmo catálogo e a mesma fórmula, organiza em modelo estrela e gera o dashboard | Python + CSV + dashboard |
+
+## 📊 Do app à análise de dados
+
+O app responde "quanto vou gastar neste mês?". O repositório
+[`energia-raiox-dados`](https://github.com/VictorChantre08/energia-raiox-dados)
+vai além e responde "como foi o meu ano, o que pesa mais e onde dá para
+economizar?".
+
+```
+app (catálogo + fórmula + bandeiras) → dados simulados → modelo estrela → dashboard → insights
+```
+
+Com 12 meses de uso simulado de uma casa em Santos (SP), o dashboard mostra
+o consumo e o custo mês a mês, o efeito de cada bandeira tarifária, os
+5 maiores e os 5 menores consumidores e dicas de economia calculadas sobre os
+próprios dados. Um dos achados: **51% do custo anual vem de apenas 3
+aparelhos**.
+
+> Os dados dessa análise são simulados e isso está declarado no painel.
+
+🔗 **[Ver o dashboard ao vivo](https://victorchantre08.github.io/energia-raiox-dados/)**
 
 ## 🔌 Principais funcionalidades
 
@@ -120,3 +142,5 @@ distribuidoras, CEP), em vez de um clone genérico de todo-list.
 
 
 🔗 **[Acesse o app ao vivo](https://energia-raiox-front.vercel.app)**
+
+📊 **[Veja a análise de dados](https://victorchantre08.github.io/energia-raiox-dados/)**
